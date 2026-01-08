@@ -1,0 +1,188 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background */
+body {
+  background: linear-gradient(135deg, hsl(255, 18%, 96%), hsl(267, 79%, 64%));
+  font-family: "Poppins", sans-serif;
+}
+
+/* Weather Card */
+.parent {
+  width: 90%;
+  max-width: 380px;
+  background: linear-gradient(135deg, #3c07ec, #09f751);
+  border-radius: 20px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Input + Button */
+.child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.child input {
+  border: 0;
+  outline: 0;
+  background: #ebfffc;
+  color: #555;
+  border-radius: 10px;
+  height: 40px;
+  font-size: 16px;
+  flex: 1;
+  padding: 0 10px;
+}
+
+.child button {
+  border: 0;
+  outline: 0;
+  background: #ebfffc;
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.child button img {
+  width: 16px;
+}
+
+/* Loader */
+.loader {
+  display: none;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #5b548a;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Weather Info */
+.weatherIcon {
+  width: 100px;
+  margin-top: 20px;
+}
+
+.weather h1 {
+  font-size: 48px;
+  font-weight: 500;
+}
+
+.weather h2 {
+  font-size: 28px;
+  font-weight: 400;
+  margin-top: -5px;
+}
+
+.deta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.col img {
+  width: 28px;
+  margin-right: 8px;
+}
+
+.humidity,
+.wind {
+  font-size: 18px;
+  margin-top: -4px;
+}
+
+/* Error message */
+.error {
+  text-align: left;
+  margin-left: 10px;
+  font-size: 14px;
+  margin-top: 10px;
+  color: #fff;
+  display: none;
+}
+
+/* Hide weather until loaded */
+.weather {
+  display: none;
+}
+
+/* 🌍 Responsive Design */
+@media (max-width: 600px) {
+  .parent {
+    max-width: 300px;
+    padding: 20px;
+  }
+
+  .child input {
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .child button {
+    height: 40px;
+    width: 40px;
+  }
+
+  .weatherIcon {
+    width: 80px;
+  }
+
+  .weather h1 {
+    font-size: 38px;
+  }
+
+  .weather h2 {
+    font-size: 22px;
+  }
+
+  .humidity,
+  .wind {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .parent {
+    max-width: 420px;
+    padding: 30px;
+  }
+
+  .weather h1 {
+    font-size: 60px;
+  }
+
+  .weatherIcon {
+    width: 120px;
+  }
+}
